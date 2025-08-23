@@ -26,37 +26,110 @@ class MyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    
+    List<String> listProduct = ['Apple','Samsung','Oppo','Blackberry'];
     return Scaffold(
       appBar: AppBar(
         title: Text('First Time App'),
         backgroundColor: Colors.blue,
         ),
+        
+        body: ListView.separated(
+          itemCount: listProduct.length,
+          itemBuilder: (context, index){
+            return ListTile(
+              leading: Text('$index'),
+              title: Text(listProduct[index]),
+              subtitle: Text('lorenloem....'),
+              trailing: Icon(Icons.edit),
+            );
+           }, separatorBuilder: (BuildContext context, int index) { 
+            return Container(
+              padding: EdgeInsets.symmetric(horizontal: 5),
+              height: 5,
+              width: double.infinity,
+              color: Colors.blueAccent,
+            );
+            },
+        ),);
+        // body: ListView.builder(
+        //   itemCount: 20 ,
+        //   itemBuilder: (context, index){
+        //     return Container(
+        //       height: 200,
+        //       width: double.infinity,
+        //       color: Colors.redAccent,
+        //       child: Text('Item$index'),
+        //     );
+        //   }
+        // ));
 
-      body: Column(
-        children: [
-          SizedBox(height: 20 ),
-          Row(children: [
-            SizedBox(width: 20 ),
-            Container(width: 100,height: 100,color: Colors.redAccent,),
-            SizedBox(width: 20 ),
-            Container(width: 100,height: 100,color: Colors.greenAccent,),
-            SizedBox(width: 20 ),
-            Container(width: 100,height: 100,color: Colors.blue,),
-          ],),
-          SizedBox(height: 20 ),
-          Row(children: [
-            SizedBox(height: 20 ),
-            Expanded(
-              flex: 1, child: Container(width: 100,height: 100,color: Colors.yellowAccent,),
-            ),
-            SizedBox(width: 20 ),
-            Expanded(
-              flex: 2, child: Container(width: 100,height: 100,color: Colors.purpleAccent,),
-            ),
-          ],)
+        // body: ListView(
+        //   children: [         
+        //     Container(
+        //           height: 400,
+        //           width: double.infinity,
+        //           color: Colors.redAccent,
+        //           child: Text('Item1'),
+        //     ),
+        //     Container(
+        //           height: 100,
+        //           width: double.infinity,
+        //           color: Colors.greenAccent,
+        //           child: Text('Item2'),
+        //     ),
+        //     Container(
+        //           height: 200,
+        //           width: double.infinity,
+        //           color: Colors.blueAccent,
+        //           child: Text('Item3'),
+        //     ),
+        //   ],
+        // ),
 
-        ],),
+      // body : Center(
+      //       child: Column(
+      //         children: [
+      //           Container(
+      //             height: 200,
+      //             width: double.infinity,
+      //             color: Colors.redAccent,
+      //             child: Text('Item1'),
+      //           )
+      //         ],
+      //       ),
+      // )
 
+
+
+
+
+
+      // body: Column(
+      //   children: [
+      //     SizedBox(height: 20 ),
+      //     Row(children: [
+      //       SizedBox(width: 20 ),
+      //       Container(width: 100,height: 100,color: Colors.redAccent,),
+      //       SizedBox(width: 20 ),
+      //       Container(width: 100,height: 100,color: Colors.greenAccent,),
+      //       SizedBox(width: 20 ),
+      //       Container(width: 100,height: 100,color: Colors.blue,),
+      //     ],),
+      //     SizedBox(height: 20 ),
+      //     Row(children: [
+      //       SizedBox(height: 20 ),
+      //       Expanded(
+      //         flex: 1, child: Container(width: 100,height: 100,color: Colors.yellowAccent,),
+      //       ),
+      //       SizedBox(width: 20 ),
+      //       Expanded(
+      //         flex: 2, child: Container(width: 100,height: 100,color: Colors.purpleAccent,),
+      //       ),
+      //     ],)
+
+      //   ],),
+      
 
 
 
@@ -80,7 +153,7 @@ class MyWidget extends StatelessWidget {
 
 
 
-    );
+    
   }
 }
 
